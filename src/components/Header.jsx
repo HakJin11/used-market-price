@@ -55,26 +55,26 @@ export default function Header({
         </button>
 
         {/* 우측 버튼들 */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           <button
             type="button"
             onClick={onToggleCompareMode}
-            className={`flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-xl transition-colors border ${
+            className={`flex items-center gap-1.5 whitespace-nowrap px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-colors border ${
               isCompareMode
                 ? 'bg-indigo-50 text-indigo-700 border-indigo-300'
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
             }`}
           >
-            <Scale className="w-4 h-4" />
+            <Scale className="hidden sm:block w-4 h-4" />
             비교 해보기
           </button>
 
           <button
             type="button"
             onClick={onOpenRegister}
-            className="flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors"
+            className="flex items-center gap-1.5 whitespace-nowrap px-2.5 sm:px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-colors"
           >
-            <Search className="w-4 h-4" />
+            <Search className="hidden sm:block w-4 h-4" />
             시세 알아보기
           </button>
         </div>
