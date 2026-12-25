@@ -109,7 +109,7 @@ function App() {
       // 서버 헬스체크
       if (pageNum === 1) {
         try {
-          await axios.get('/api/health', { timeout: 2000, signal: controller.signal });
+          await axios.get('/api/health', { timeout: 90000, signal: controller.signal });
           if (thisSearchId !== currentSearchIdRef.current) return;
           setIsOnline(true);
         } catch (err) {
