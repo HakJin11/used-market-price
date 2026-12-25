@@ -400,10 +400,13 @@ export default function RegisterModal({ onClose }) {
                     {result.appropriatePrice > 0 ? `${result.appropriatePrice.toLocaleString()}원` : '평가 불가'}
                   </div>
                   <div className="text-[11px] font-bold text-indigo-100 mt-1">
-                    {result.appropriatePrice > 0 
-                      ? '모은 매물의 평균 가격으로 계산' 
+                    {result.newProductPrice > 0 
+                      ? `새상품 대비 약 ${Math.round((1 - result.appropriatePrice / result.newProductPrice) * 100)}% 저렴` 
                       : '시세 기준 데이터 없음'}
                   </div>
+                  {result.newProductPrice > 0 && (
+                    <div className="text-[10px] text-indigo-200 mt-0.5">새상품 가격은 평균 시세의 1.45배로 추정</div>
+                  )}
                 </div>
               </div>
 
@@ -412,7 +415,7 @@ export default function RegisterModal({ onClose }) {
                 <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
                   <h4 className="text-xs font-extrabold text-slate-500 tracking-wider flex items-center gap-1.5 uppercase">
                     <FileText className="w-3.5 h-3.5 text-indigo-500" />
-                    수집된 실제 중고 거래 사례 (Raw Listings)
+                    중고 매물 목록 (Raw Listings)
                   </h4>
                   <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-100 flex items-center gap-1">
                     <Sparkles className="w-3 h-3" />

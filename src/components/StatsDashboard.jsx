@@ -138,7 +138,7 @@ export default function StatsDashboard({ stats, searchQuery, items = [] }) {
         <div className="flex items-center justify-between mb-4">
           <h4 className="text-xs font-extrabold text-slate-500 tracking-wider flex items-center gap-1.5 uppercase">
             <FileText className="w-3.5 h-3.5 text-indigo-500" />
-            수집된 실제 중고 거래 사례 데이터베이스 (Listing Cases)
+            중고 매물 목록 (Listing Cases)
           </h4>
           <span className="text-[10px] font-bold text-slate-400">최근 거래 6건</span>
         </div>
