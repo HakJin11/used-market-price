@@ -271,9 +271,13 @@ export default function DetailModal({ item, onClose }) {
               {/* 🥕 당근마켓 */}
               <div style={{ background:'white', padding:14, borderRadius:16, border:'1.5px solid #fed7aa' }}>
                 <div style={{ fontSize:11, fontWeight:800, color:'#ea580c', marginBottom:4 }}>🥕 당근마켓</div>
-                <div style={{ fontSize:19, fontWeight:900, color:'#111827', marginBottom:10, letterSpacing:'-.01em' }}>
-                  {(item.daangnPrice || item.marketPrice || 0).toLocaleString()}원
-                </div>
+                {platform === '당근마켓' ? (
+                  <div style={{ fontSize:19, fontWeight:900, color:'#111827', marginBottom:10, letterSpacing:'-.01em' }}>
+                    {(item.marketPrice || 0).toLocaleString()}원
+                  </div>
+                ) : (
+                  <div style={{ fontSize:12, color:'#64748b', lineHeight:'28px', marginBottom:10 }}>비슷한 매물 찾아보기</div>
+                )}
                 <LinkBtn
                   url={links.dUrl}
                   isDirect={links.dDirect}
@@ -284,9 +288,13 @@ export default function DetailModal({ item, onClose }) {
               {/* ⚡ 번개장터 */}
               <div style={{ background:'white', padding:14, borderRadius:16, border:'1.5px solid #fca5a5' }}>
                 <div style={{ fontSize:11, fontWeight:800, color:'#dc2626', marginBottom:4 }}>⚡ 번개장터</div>
-                <div style={{ fontSize:19, fontWeight:900, color:'#111827', marginBottom:10, letterSpacing:'-.01em' }}>
-                  {(item.bunjangPrice || item.marketPrice || 0).toLocaleString()}원
-                </div>
+                {platform === '번개장터' ? (
+                  <div style={{ fontSize:19, fontWeight:900, color:'#111827', marginBottom:10, letterSpacing:'-.01em' }}>
+                    {(item.marketPrice || 0).toLocaleString()}원
+                  </div>
+                ) : (
+                  <div style={{ fontSize:12, color:'#64748b', lineHeight:'28px', marginBottom:10 }}>비슷한 매물 찾아보기</div>
+                )}
                 <LinkBtn
                   url={links.bUrl}
                   isDirect={links.bDirect}

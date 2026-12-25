@@ -400,8 +400,8 @@ export default function RegisterModal({ onClose }) {
                     {result.appropriatePrice > 0 ? `${result.appropriatePrice.toLocaleString()}원` : '평가 불가'}
                   </div>
                   <div className="text-[11px] font-bold text-indigo-100 mt-1">
-                    {result.newProductPrice > 0 
-                      ? `새상품 대비 약 ${Math.round((1 - result.appropriatePrice / result.newProductPrice) * 100)}% 저렴` 
+                    {result.appropriatePrice > 0 
+                      ? '모은 매물의 평균 가격으로 계산' 
                       : '시세 기준 데이터 없음'}
                   </div>
                 </div>

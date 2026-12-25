@@ -288,6 +288,9 @@ function App() {
             중고거래 <span className="text-indigo-600">데이터 시세 분석</span> 플랫폼
           </h2>
           <p className="text-slate-500 text-sm">실시간 당근마켓과 번개장터의 거래 정보를 수집하여 정밀 적정 시세를 산출합니다.</p>
+          <p className="mt-2 text-xs text-slate-500">
+            학교 수업에서 만든 비상업적 프로젝트입니다. 2026년 6월에 저장한 매물과 예시 데이터가 섞여 있습니다.
+          </p>
         </div>
 
         <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />

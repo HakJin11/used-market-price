@@ -1,4 +1,4 @@
-import { X, CheckCircle2, AlertTriangle, ExternalLink, TrendingDown } from 'lucide-react';
+import { X, CheckCircle2, AlertTriangle, ExternalLink } from 'lucide-react';
 
 export default function CompareModal({ items, onClose, onReset }) {
   const safeItems = (items || []).filter(item => item && item.id);
@@ -76,8 +76,6 @@ export default function CompareModal({ items, onClose, onReset }) {
           <div style={{ display: 'flex', gap: 20, minWidth: 'max-content', paddingBottom: 8 }}>
             {safeItems.map(item => {
               const market = item.marketPrice || 0;
-              const newProd = item.newProductPrice || Math.round(market * 1.45);
-              const saving  = newProd - market;
               const isBest  = market === minMarket && market > 0;
 
               // URL 우선순위: bunjangUrl/daangnUrl → url → 검색 폴백
@@ -189,23 +187,6 @@ export default function CompareModal({ items, onClose, onReset }) {
                           <span style={{ fontSize: 14, fontWeight: 700, marginLeft: 2 }}>원</span>
                         </div>
                       </div>
-
-                      {/* 새상품 대비 절약 */}
-                      {saving > 0 && (
-                        <div style={{
-                          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                          background: '#f0fdf4', border: '1px solid #86efac',
-                          borderRadius: 10, padding: '8px 12px',
-                        }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                            <TrendingDown style={{ width: 14, height: 14, color: '#16a34a' }} />
-                            <span style={{ fontSize: 11, fontWeight: 700, color: '#15803d' }}>새상품 대비 절약</span>
-                          </div>
-                          <span style={{ fontSize: 14, fontWeight: 900, color: '#16a34a' }}>
-                            -{saving.toLocaleString()}원
-                          </span>
-                        </div>
-                      )}
                     </div>
 
                     {/* 하자 상태 */}
