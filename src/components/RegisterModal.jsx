@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { X, Loader2, Info, AlertTriangle, ExternalLink, Activity, TrendingUp, BarChart3, HelpCircle, FileText, ArrowUpRight, ArrowDownRight, Sparkles } from 'lucide-react';
+import { X, Loader2, Info, AlertTriangle, ExternalLink, Activity, TrendingUp, BarChart3, HelpCircle, FileText, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import axios from 'axios';
 
 
@@ -417,10 +417,6 @@ export default function RegisterModal({ onClose }) {
                     <FileText className="w-3.5 h-3.5 text-indigo-500" />
                     중고 매물 목록 (Raw Listings)
                   </h4>
-                  <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-100 flex items-center gap-1">
-                    <Sparkles className="w-3 h-3" />
-                    실시간 데이터 매치 완료
-                  </span>
                 </div>
 
                 <div className="space-y-4">
@@ -433,7 +429,7 @@ export default function RegisterModal({ onClose }) {
                           className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 border border-slate-200/80 rounded-2xl gap-4 hover:bg-slate-50/50 transition-all duration-200 bg-white"
                         >
                           {/* Image & Title Descriptions */}
-                          <div className="flex items-center gap-4 flex-1 min-w-0">
+                          <div className="flex items-center gap-4 flex-1 min-w-0 w-full">
                             <img 
                               src={item.image} 
                               alt={item.name} 
