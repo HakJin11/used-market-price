@@ -144,8 +144,8 @@ export default function StatsDashboard({ stats, searchQuery, items = [] }) {
         </div>
         
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
+          <table className="block lg:table w-full text-left border-collapse">
+            <thead className="hidden lg:table-header-group">
               <tr className="border-b border-slate-200 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                 <th className="pb-3 pl-2">플랫폼</th>
                 <th className="pb-3">매물 상세 정보 (상품명 & 설명)</th>
@@ -155,14 +155,14 @@ export default function StatsDashboard({ stats, searchQuery, items = [] }) {
                 <th className="pb-3 text-right pr-2">등록일</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs font-medium text-slate-700">
+            <tbody className="block lg:table-row-group divide-y divide-slate-100 text-xs font-medium text-slate-700">
               {items && items.length > 0 ? (
                 items.slice(0, 6).map((item) => {
                   const platform = item.platform || (item.category === '당근마켓' || item.category === '번개장터' ? item.category : '당근마켓');
                   
                   return (
-                    <tr key={item.id} className="hover:bg-slate-50/50 transition-colors">
-                      <td className="py-3.5 pl-2">
+                    <tr key={item.id} className="flex flex-wrap items-center gap-2 py-4 lg:table-row hover:bg-slate-50/50 transition-colors">
+                      <td className="order-1 lg:py-3.5 lg:pl-2">
                         <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-bold border ${
                           platform === '당근마켓' 
                             ? 'bg-orange-50 text-orange-600 border-orange-100' 
@@ -171,19 +171,19 @@ export default function StatsDashboard({ stats, searchQuery, items = [] }) {
                           {platform}
                         </span>
                       </td>
-                      <td className="py-3.5 max-w-[300px]">
-                        <div className="font-bold text-slate-800 truncate" title={item.name}>{item.name}</div>
+                      <td className="order-3 w-full lg:w-auto lg:py-3.5 lg:max-w-[300px]">
+                        <div className="text-sm lg:text-xs font-bold text-slate-800 lg:truncate" title={item.name}>{item.name}</div>
                         <div className="text-[10px] text-slate-400 font-medium truncate mt-0.5" title={item.sellerNotes}>{item.sellerNotes || '등록된 상세 설명 내용이 없습니다.'}</div>
                       </td>
-                      <td className="py-3.5 font-extrabold text-slate-900">
+                      <td className="order-4 w-full lg:w-auto text-base lg:text-xs lg:py-3.5 font-extrabold text-slate-900">
                         {item.marketPrice.toLocaleString()}원
                       </td>
-                      <td className="py-3.5">
+                      <td className="order-5 lg:py-3.5">
                         <span className="text-slate-600 bg-slate-100 px-2 py-0.5 rounded text-[10px] font-semibold border border-slate-150">
                           {item.usageLevel || '사용감 거의 없음'}
                         </span>
                       </td>
-                      <td className="py-3.5">
+                      <td className="order-5 lg:py-3.5">
                         {item.hasDefect ? (
                           <span className="inline-flex items-center gap-1 text-[10px] font-bold text-rose-600 bg-rose-50/50 px-2 py-0.5 rounded border border-rose-100">
                             <span className="w-1 h-1 rounded-full bg-rose-500"></span>
@@ -196,15 +196,15 @@ export default function StatsDashboard({ stats, searchQuery, items = [] }) {
                           </span>
                         )}
                       </td>
-                      <td className="py-3.5 text-right text-slate-400 font-bold pr-2">
+                      <td className="order-2 ml-auto lg:py-3.5 text-right text-slate-400 font-bold lg:pr-2">
                         {item.timeAgo || '방금 전'}
                       </td>
                     </tr>
                   );
                 })
               ) : (
-                <tr>
-                  <td colSpan="6" className="py-12 text-center text-slate-400 font-bold text-sm bg-slate-50/50 rounded-2xl">
+                <tr className="block lg:table-row">
+                  <td colSpan="6" className="block lg:table-cell py-12 text-center text-slate-400 font-bold text-sm bg-slate-50/50 rounded-2xl">
                     등록된 매물이 없습니다.
                   </td>
                 </tr>
