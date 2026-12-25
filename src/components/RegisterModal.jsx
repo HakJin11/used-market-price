@@ -312,7 +312,7 @@ export default function RegisterModal({ onClose }) {
             <div className="w-6 h-6 bg-indigo-600 rounded-lg flex items-center justify-center text-white">
               <Activity className="w-3.5 h-3.5" />
             </div>
-            <h2 className="text-lg font-bold text-slate-800">시세 알아보기 및 적정가 분석</h2>
+            <h2 className="text-lg font-bold text-slate-800">시세 알아보기 및 예상가 분석</h2>
           </div>
           <button onClick={onClose} className="p-2 hover:bg-slate-50 border border-slate-150 rounded-full transition-colors text-slate-500 shadow-xs">
             <X className="w-4 h-4" />
@@ -380,16 +380,16 @@ export default function RegisterModal({ onClose }) {
           ) : (
             /* Spacious Analytics Dashboard Screen */
             <div className="space-y-8 animate-fade-in">
-              {/* AI Appropriate Price Estimate Banner */}
+              {/* 예상가 배너 */}
               <div className="p-6 bg-indigo-600 rounded-3xl text-white shadow-xs relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div>
                   <div className="text-[10px] font-bold text-indigo-200 tracking-wider uppercase mb-1">
-                    AI MARKET VALUATION REPORT
+                    MARKET VALUATION REPORT
                   </div>
-                  <h3 className="text-2xl font-black mb-1">&lsquo;{result.name}&rsquo; AI 적정 감정가</h3>
+                  <h3 className="text-2xl font-black mb-1">&lsquo;{result.name}&rsquo; 예상가</h3>
                   <p className="text-indigo-100 text-xs">
                     {result.isEmpty 
-                      ? '수집된 시세 데이터가 부족하여 AI 감정이 불가합니다.' 
+                      ? '수집된 시세 데이터가 부족하여 예상가를 계산할 수 없습니다.' 
                       : (formData.defectDetail ? `기입하신 하자 내역(${formData.defectDetail})에 따른 감가가 차등 적용되었습니다.` : '외관 상태 우수(A급) 기준으로 감정되었습니다.')}
                   </p>
                 </div>

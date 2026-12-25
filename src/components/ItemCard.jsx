@@ -39,23 +39,11 @@ export default function ItemCard({ item, onClick, isSelected, isCompareMode }) {
   const name = item.name || '알 수 없는 상품';
   const hasDefect = !!item.hasDefect;
   const defectDetail = item.defectDetail || '하자 있음';
-  const marketPrice = item.marketPrice || 0;
-  const bunjangPrice = item.bunjangPrice || marketPrice;
-  const daangnPrice = item.daangnPrice || marketPrice;
-  // 판매가 = 플랫폼 가격 중 낮은 것 (더 저렴하게 보이는 가격이 유입 유도)
-  const salePrice = Math.min(
-    bunjangPrice || Infinity,
-    daangnPrice  || Infinity,
-    marketPrice  || Infinity
-  ) || marketPrice;
+  const marketPrice = item.marketPrice || 0; // 매물의 실제 판매 가격
   const image = item.image ||
     'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80';
 
   const r = RISK[riskLevel] || DEFAULT_RISK;
-
-  // 적정가 대비 판매가 차이
-  const diff = marketPrice > 0 && salePrice > 0 ? marketPrice - salePrice : 0;
-  const diffPct = salePrice > 0 && diff !== 0 ? Math.round((diff / salePrice) * 100) : 0;
 
   return (
     <div
@@ -218,39 +206,13 @@ export default function ItemCard({ item, onClick, isSelected, isCompareMode }) {
         <div style={{ marginTop: 'auto', paddingTop: 12, borderTop: '2px solid #f1f5f9' }}>
 
           {/* ✅ 판매가 — 가장 먼저 눈에 들어오도록, 크고 굵게 */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: 11, fontWeight: 700, color: '#475569', letterSpacing: '0.02em' }}>
               판매가
             </span>
             <span style={{ fontSize: 18, fontWeight: 900, color: '#111827', lineHeight: 1, letterSpacing: '-0.02em' }}>
-              {salePrice.toLocaleString()}<span style={{ fontSize: 12, fontWeight: 700, marginLeft: 1 }}>원</span>
+              {marketPrice.toLocaleString()}<span style={{ fontSize: 12, fontWeight: 700, marginLeft: 1 }}>원</span>
             </span>
-          </div>
-
-          {/* ✅ 적정가 — 파란 배경 박스로 확실히 구분 */}
-          <div style={{
-            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-            backgroundColor: '#eff6ff',
-            border: '1.5px solid #93c5fd',
-            borderRadius: 10,
-            padding: '7px 11px',
-          }}>
-            <span style={{ fontSize: 11, fontWeight: 800, color: '#1d4ed8' }}>AI 적정가</span>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 5 }}>
-              <span style={{ fontSize: 16, fontWeight: 900, color: '#1d4ed8', lineHeight: 1, letterSpacing: '-0.01em' }}>
-                {marketPrice.toLocaleString()}<span style={{ fontSize: 11, fontWeight: 700, marginLeft: 1 }}>원</span>
-              </span>
-              {diffPct !== 0 && (
-                <span style={{
-                  fontSize: 10, fontWeight: 800, padding: '1px 5px',
-                  borderRadius: 5,
-                  backgroundColor: diffPct > 0 ? '#dcfce7' : '#fee2e2',
-                  color: diffPct > 0 ? '#15803d' : '#b91c1c',
-                }}>
-                  {diffPct > 0 ? `+${diffPct}%` : `${diffPct}%`}
-                </span>
-              )}
-            </div>
           </div>
         </div>
       </div>

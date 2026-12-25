@@ -4,7 +4,7 @@ export default function CompareModal({ items, onClose, onReset }) {
   const safeItems = (items || []).filter(item => item && item.id);
   if (safeItems.length < 2) return null;
 
-  // 적정가 기준 최저가 찾기
+  // 판매가 기준 최저가 찾기
   const minMarket = Math.min(...safeItems.map(i => i.marketPrice || Infinity).filter(p => p > 0 && p !== Infinity));
 
   return (
@@ -76,8 +76,6 @@ export default function CompareModal({ items, onClose, onReset }) {
           <div style={{ display: 'flex', gap: 20, minWidth: 'max-content', paddingBottom: 8 }}>
             {safeItems.map(item => {
               const market = item.marketPrice || 0;
-              const sale   = Math.min(item.bunjangPrice || Infinity, item.daangnPrice || Infinity, market || Infinity);
-              const saleDisplay = sale === Infinity ? market : sale;
               const newProd = item.newProductPrice || Math.round(market * 1.45);
               const saving  = newProd - market;
               const isBest  = market === minMarket && market > 0;
@@ -127,7 +125,7 @@ export default function CompareModal({ items, onClose, onReset }) {
                       boxShadow: '0 2px 8px rgba(22,163,74,0.4)',
                     }}>
                       <CheckCircle2 style={{ width: 12, height: 12 }} />
-                      최저 적정가
+                      최저가
                     </div>
                   )}
 
@@ -187,23 +185,8 @@ export default function CompareModal({ items, onClose, onReset }) {
                           판매가
                         </div>
                         <div style={{ fontSize: 26, fontWeight: 900, color: 'white', letterSpacing: '-0.03em', lineHeight: 1 }}>
-                          {saleDisplay > 0 ? saleDisplay.toLocaleString() : '-'}
-                          <span style={{ fontSize: 14, fontWeight: 700, marginLeft: 2 }}>원</span>
-                        </div>
-                      </div>
-
-                      {/* ✅ 적정가 — 파란 강조 박스 */}
-                      <div style={{
-                        background: '#eff6ff',
-                        border: '2px solid #3b82f6',
-                        borderRadius: 14, padding: '12px 14px',
-                      }}>
-                        <div style={{ fontSize: 10, fontWeight: 700, color: '#1d4ed8', marginBottom: 4, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                          AI 적정가
-                        </div>
-                        <div style={{ fontSize: 24, fontWeight: 900, color: '#1d4ed8', letterSpacing: '-0.03em', lineHeight: 1 }}>
                           {market > 0 ? market.toLocaleString() : '-'}
-                          <span style={{ fontSize: 13, fontWeight: 700, marginLeft: 2 }}>원</span>
+                          <span style={{ fontSize: 14, fontWeight: 700, marginLeft: 2 }}>원</span>
                         </div>
                       </div>
 

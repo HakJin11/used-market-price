@@ -248,7 +248,7 @@ export default function DetailModal({ item, onClose }) {
           {/* ════ 가격 + 링크 섹션 ════ */}
           <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
 
-            {/* AI 적정가 */}
+            {/* 판매가 */}
             <div style={{
               display:'flex', justifyContent:'space-between', alignItems:'center',
               background:'#eff6ff', border:'1.5px solid #93c5fd',
@@ -256,9 +256,9 @@ export default function DetailModal({ item, onClose }) {
             }}>
               <div>
                 <div style={{ fontSize:10, fontWeight:800, color:'#1d4ed8', marginBottom:2, textTransform:'uppercase', letterSpacing:'.06em' }}>
-                  AI 분석 적정가
+                  판매가
                 </div>
-                <div style={{ fontSize:11, color:'#3b82f6', fontWeight:500 }}>실거래 데이터 기반</div>
+                <div style={{ fontSize:11, color:'#3b82f6', fontWeight:500 }}>{platform} 등록 가격</div>
               </div>
               <span style={{ fontSize:26, fontWeight:900, color:'#1d4ed8', letterSpacing:'-.02em' }}>
                 {(item.marketPrice || 0).toLocaleString()}원
