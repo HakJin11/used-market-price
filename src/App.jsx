@@ -298,6 +298,13 @@ function App() {
           <StatsDashboard stats={stats} searchQuery={debouncedQuery} items={filteredItems} />
         )}
 
+        {/* 매물을 기다리는 동안 보여 주는 안내 */}
+        {isLoading && (
+          <p role="status" className="text-center text-sm font-medium text-slate-500 mt-6 mb-6">
+            번개장터와 당근마켓에서 매물을 가져오는 중이라 조금 느릴 수 있습니다.
+          </p>
+        )}
+
         {/* 매물 수 + 정렬 헤더 */}
         {!isLoading && filteredItems.length > 0 && (
           <div className="flex items-center justify-between mt-8 mb-4 px-1">
