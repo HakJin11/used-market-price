@@ -10,7 +10,6 @@ import RegisterModal from './components/RegisterModal';
 import CompareModal from './components/CompareModal';
 import CompareSearchModal from './components/CompareSearchModal';
 import StatsDashboard from './components/StatsDashboard';
-import { mockData } from './data/mockData';
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -136,7 +135,7 @@ function App() {
       // 크롤링 오류 메시지 처리
       if (crawlStatus) {
         if (crawlStatus.crawlFailed) {
-          setCrawlError('데이터 수집 서비스에 일시적인 문제가 발생했습니다. 캐시된 데이터를 표시합니다.');
+          setCrawlError('지금은 새 매물을 가져오지 못해 저장된 매물만 보여 줍니다.');
         } else if (crawlStatus.daangnFailed) {
           setCrawlError('당근마켓 데이터 수집에 실패했습니다. 번개장터 데이터만 표시됩니다.');
         } else if (crawlStatus.bunjangFailed) {
@@ -171,66 +170,17 @@ function App() {
       if (thisSearchId !== currentSearchIdRef.current) return;
       if (error.name === 'CanceledError' || axios.isCancel(error) || error.message === 'canceled') return;
 
-      // 오프라인 폴백
-      console.log('Using offline mock data fallback');
       setIsOnline(false);
-
-      timeoutRef.current = setTimeout(() => {
-        if (thisSearchId !== currentSearchIdRef.current) return;
-
-        const safeQuery = (query || '').trim();
-        const filteredMock = mockData.filter(item => {
-          if (!item || !item.name) return false;
-          const matchesQuery = !safeQuery ||
-            item.name.toLowerCase().includes(safeQuery.toLowerCase()) ||
-            (item.id && item.id.includes(safeQuery));
-          const matchesCategory = activeCategory === '전체' || item.category === activeCategory;
-          return matchesQuery && matchesCategory;
-        });
-
-        const prices = filteredMock.map(i => i.marketPrice).filter(p => typeof p === 'number' && p > 0);
-        let offlineStats = null;
-        if (prices.length > 0) {
-          const avg = Math.round(prices.reduce((a, b) => a + b, 0) / prices.length);
-          offlineStats = {
-            avgPrice: avg,
-            avg7Days: Math.round(avg * 0.98),
-            avg30Days: Math.round(avg * 1.03),
-            maxPrice: Math.max(...prices),
-            minPrice: Math.min(...prices),
-            volume: prices.length * 6 + 14,
-            bunjangAvg: avg,
-            daangnAvg: avg,
-            priceDistribution: [],
-            trend: [],
-            volumeTrend: [],
-            dailyTrend: [],
-            weeklyTrend: [],
-            monthlyTrend: []
-          };
-        }
-
-        const expanded = Array(10).fill(filteredMock).flat().map((item, idx) => ({
-          ...item, id: `${item.id}_${idx}`
-        }));
-        const perPage = 20;
-        const slice = expanded.slice((pageNum - 1) * perPage, pageNum * perPage);
-
-        if (slice.length === 0) {
-          setHasMore(false);
-          if (isInitial) { setItems([]); setStats(null); }
-        } else {
-          setItems(prev => isInitial ? slice : [...(prev || []), ...slice]);
-          if (isInitial) setStats(offlineStats);
-        }
-
-        if (isInitial) {
-          setIsLoading(false);
-          setIsRefreshing(false);
-        } else {
-          setIsLoadingMore(false);
-        }
-      }, 400);
+      setHasMore(false);
+      setCrawlError('서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      if (isInitial) {
+        setItems([]);
+        setStats(null);
+        setIsLoading(false);
+        setIsRefreshing(false);
+      } else {
+        setIsLoadingMore(false);
+      }
     }
   };
 
@@ -287,9 +237,9 @@ function App() {
           <h2 className="text-3xl font-extrabold text-slate-800 mb-2 tracking-tight transition-colors">
             중고거래 <span className="text-indigo-600">데이터 시세 분석</span> 플랫폼
           </h2>
-          <p className="text-slate-500 text-sm">당근마켓과 번개장터의 거래 정보를 수집하여 정밀 적정 시세를 산출합니다.</p>
+          <p className="text-slate-500 text-sm">중고 매물을 검색해 평균가, 최저가, 가격 분포를 비교합니다.</p>
           <p className="mt-2 text-xs text-slate-500">
-            학교 수업에서 만든 비상업적 프로젝트입니다. 2026년 6월에 저장한 매물과 예시 데이터가 섞여 있습니다.
+            학교 수업에서 만든 비상업적 프로젝트입니다. 저장된 매물은 2026년 6월 13일에 모은 번개장터 판매 글입니다.
           </p>
         </div>
 

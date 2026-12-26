@@ -1,4 +1,4 @@
-import { X, CheckCircle2, AlertTriangle, ExternalLink } from 'lucide-react';
+import { X, CheckCircle2, ExternalLink } from 'lucide-react';
 
 export default function CompareModal({ items, onClose, onReset }) {
   const safeItems = (items || []).filter(item => item && item.id);
@@ -89,13 +89,6 @@ export default function CompareModal({ items, onClose, onReset }) {
                 : `https://www.daangn.com/kr/buy-sell/?search_type=keyword&query=${encodeURIComponent(item.keyword || item.name || '')}`;
               const finalUrl = directUrl || searchFallback;
 
-              const riskColors = {
-                '안전': { bg: '#dcfce7', color: '#15803d', border: '#86efac' },
-                '주의': { bg: '#fef3c7', color: '#b45309', border: '#fde68a' },
-                '위험': { bg: '#fee2e2', color: '#b91c1c', border: '#fca5a5' },
-              };
-              const riskC = riskColors[item.riskLevel] || riskColors['안전'];
-
               return (
                 <div
                   key={item.id}
@@ -160,17 +153,6 @@ export default function CompareModal({ items, onClose, onReset }) {
                       {item.name || '알 수 없는 상품'}
                     </h3>
 
-                    {/* 위험도 */}
-                    <div style={{
-                      display: 'inline-flex', alignItems: 'center', gap: 5,
-                      backgroundColor: riskC.bg, color: riskC.color,
-                      border: `1px solid ${riskC.border}`,
-                      padding: '4px 10px', borderRadius: 20, fontSize: 11, fontWeight: 800,
-                      alignSelf: 'flex-start',
-                    }}>
-                      {item.riskLevel || '안전'} 매물
-                    </div>
-
                     {/* ════ 핵심 가격 정보 ════ */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
 
@@ -187,25 +169,6 @@ export default function CompareModal({ items, onClose, onReset }) {
                           <span style={{ fontSize: 14, fontWeight: 700, marginLeft: 2 }}>원</span>
                         </div>
                       </div>
-                    </div>
-
-                    {/* 하자 상태 */}
-                    <div style={{
-                      display: 'flex', alignItems: 'flex-start', gap: 6,
-                      padding: '8px 10px', borderRadius: 10,
-                      background: item.hasDefect ? '#fef2f2' : '#f0fdf4',
-                      border: `1px solid ${item.hasDefect ? '#fca5a5' : '#86efac'}`,
-                    }}>
-                      {item.hasDefect ? (
-                        <>
-                          <AlertTriangle style={{ width: 13, height: 13, color: '#dc2626', flexShrink: 0, marginTop: 1 }} />
-                          <span style={{ fontSize: 11, fontWeight: 700, color: '#b91c1c', lineHeight: 1.4 }}>
-                            {item.defectDetail || '하자 있음'}
-                          </span>
-                        </>
-                      ) : (
-                        <span style={{ fontSize: 11, fontWeight: 700, color: '#15803d' }}>✓ 하자 없음 (양호)</span>
-                      )}
                     </div>
 
                     {/* ✅ 구매 바로가기 버튼 */}

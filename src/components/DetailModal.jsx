@@ -1,4 +1,4 @@
-import { X, ExternalLink, ShieldAlert, ClipboardCheck, MessageSquare, ExternalLinkIcon } from 'lucide-react';
+import { X, ExternalLink } from 'lucide-react';
 
 // ─── 실제 상품 페이지 URL 판별 ───────────────────────────────────────────────
 function isDirect(url) {
@@ -88,23 +88,6 @@ export default function DetailModal({ item, onClose }) {
   const links    = getLinks(item);
   const platform = item.platform || '번개장터';
 
-  const usageLevel  = item.usageLevel  || (item.hasDefect ? '사용감 있음' : '사용감 거의 없음');
-  const isDamaged   = item.isDamaged   || (item.hasDefect ? '미세 흠집 존재' : '파손 없음');
-  const components  = item.missingComponents || '없음 (풀박스)';
-  const battery     = item.batteryStatus     || '해당없음';
-  const notes       = item.sellerNotes       ||
-    '판매자 페이지에서 상세 정보를 확인하세요.';
-  const defect = item.hasDefect
-    ? (item.defectDetail || '세부 하자 확인 필요')
-    : '검수 완료 (하자 없음)';
-
-  const RC = {
-    '안전': { bg:'#dcfce7', color:'#14532d', border:'#86efac' },
-    '주의': { bg:'#fef3c7', color:'#78350f', border:'#fde68a' },
-    '위험': { bg:'#fee2e2', color:'#7f1d1d', border:'#fca5a5' },
-  };
-  const rc = RC[item.riskLevel] || RC['안전'];
-
   return (
     <div
       style={{
@@ -176,74 +159,15 @@ export default function DetailModal({ item, onClose }) {
                 {item.name}
               </h2>
             </div>
-            <div style={{
-              flexShrink:0, padding:'4px 11px', borderRadius:20,
-              fontSize:12, fontWeight:800,
-              backgroundColor:rc.bg, color:rc.color,
-              border:`1.5px solid ${rc.border}`,
-            }}>
-              {item.riskLevel || '안전'} 매물
-            </div>
           </div>
 
-          {/* 검수 보고서 */}
-          <div style={{
-            background:'#f8fafc', border:'1px solid #e2e8f0',
-            borderRadius:18, padding:'16px 16px 14px', marginBottom:18,
+          {/* 상태 안내 */}
+          <p style={{
+            background:'#f8fafc', border:'1px solid #e2e8f0', borderRadius:14,
+            padding:'12px 14px', margin:'0 0 18px', fontSize:12, color:'#475569', lineHeight:1.6,
           }}>
-            <h3 style={{
-              display:'flex', alignItems:'center', gap:6, margin:'0 0 14px',
-              fontSize:10, fontWeight:800, color:'#64748b',
-              textTransform:'uppercase', letterSpacing:'.07em',
-              paddingBottom:10, borderBottom:'1px solid #e2e8f0',
-            }}>
-              <ClipboardCheck style={{ width:14, height:14, color:'#6366f1' }} />
-              통합 검수 보고서
-            </h3>
-
-            <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:8, marginBottom:8 }}>
-              {[
-                { label:'하자 여부', node:(
-                  <div style={{ display:'flex', alignItems:'center', gap:5 }}>
-                    {item.hasDefect
-                      ? <ShieldAlert style={{ width:13, height:13, color:'#dc2626', flexShrink:0 }} />
-                      : <span style={{ width:8, height:8, borderRadius:'50%', backgroundColor:'#16a34a', display:'inline-block' }} />}
-                    <span style={{ fontSize:12, fontWeight:800, color:'#1e293b' }}>{defect}</span>
-                  </div>
-                )},
-                { label:'사용감', node: <span style={{ fontSize:12, fontWeight:800, color:'#1e293b' }}>{usageLevel}</span> },
-                { label:'파손', node:(
-                  <div style={{ display:'flex', alignItems:'center', gap:5 }}>
-                    <span style={{ width:8, height:8, borderRadius:'50%', backgroundColor:item.hasDefect ? '#ea580c' : '#16a34a', display:'inline-block' }} />
-                    <span style={{ fontSize:12, fontWeight:800, color:'#1e293b' }}>{isDamaged}</span>
-                  </div>
-                )},
-                { label:'구성품', node: <span style={{ fontSize:12, fontWeight:800, color:'#1e293b' }}>{components}</span> },
-              ].map(({ label, node }, i) => (
-                <div key={i} style={{ background:'white', padding:'10px 12px', borderRadius:10, border:'1px solid #f1f5f9' }}>
-                  <div style={{ fontSize:10, fontWeight:700, color:'#94a3b8', marginBottom:4 }}>{label}</div>
-                  {node}
-                </div>
-              ))}
-            </div>
-
-            {/* 배터리 */}
-            <div style={{ background:'white', padding:'10px 12px', borderRadius:10, border:'1px solid #f1f5f9', marginBottom:8 }}>
-              <div style={{ fontSize:10, fontWeight:700, color:'#94a3b8', marginBottom:4 }}>배터리 상태</div>
-              <span style={{ fontSize:12, fontWeight:800, color:'#1e293b' }}>{battery}</span>
-            </div>
-
-            {/* 판매자 정보 */}
-            <div style={{ background:'white', padding:'10px 12px', borderRadius:10, border:'1px solid #f1f5f9' }}>
-              <div style={{ display:'flex', alignItems:'center', gap:5, fontSize:10, fontWeight:800, color:'#94a3b8', marginBottom:4 }}>
-                <MessageSquare style={{ width:12, height:12, color:'#6366f1' }} />
-                판매자 정보
-              </div>
-              <p style={{ fontSize:12, color:'#374151', lineHeight:1.65, margin:0, fontStyle:'italic' }}>
-                &ldquo; {notes} &rdquo;
-              </p>
-            </div>
-          </div>
+            사용감, 파손, 배터리 상태는 수집하지 않습니다. 원본 매물에서 확인하세요.
+          </p>
 
           {/* ════ 가격 + 링크 섹션 ════ */}
           <div style={{ display:'flex', flexDirection:'column', gap:12 }}>

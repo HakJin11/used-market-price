@@ -1,49 +1,14 @@
-import { AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
-// ─── 위험도 색상 (훨씬 진하게) ─────────────────────────────────────────────────
-const RISK = {
-  '안전': {
-    badge: '#ffffff',
-    badgeBg: '#16a34a',  // 초록
-    border: '#15803d',
-    topBar: '#16a34a',
-    shadow: 'rgba(22,163,74,0.25)',
-  },
-  '주의': {
-    badge: '#ffffff',
-    badgeBg: '#ea580c',  // 주황
-    border: '#c2410c',
-    topBar: '#ea580c',
-    shadow: 'rgba(234,88,12,0.25)',
-  },
-  '위험': {
-    badge: '#ffffff',
-    badgeBg: '#dc2626',  // 빨강
-    border: '#b91c1c',
-    topBar: '#dc2626',
-    shadow: 'rgba(220,38,38,0.3)',
-  },
-};
-const DEFAULT_RISK = {
-  badge: '#ffffff',
-  badgeBg: '#475569',
-  border: '#334155',
-  topBar: '#475569',
-  shadow: 'rgba(0,0,0,0.1)',
-};
+const r = { border: '#334155', topBar: '#475569', shadow: 'rgba(0,0,0,0.1)' };
 
 export default function ItemCard({ item, onClick, isSelected, isCompareMode }) {
   if (!item) return null;
 
-  const riskLevel = item.riskLevel || '안전';
   const name = item.name || '알 수 없는 상품';
-  const hasDefect = !!item.hasDefect;
-  const defectDetail = item.defectDetail || '하자 있음';
   const marketPrice = item.marketPrice || 0; // 매물의 실제 판매 가격
   const image = item.image ||
     'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80';
-
-  const r = RISK[riskLevel] || DEFAULT_RISK;
 
   return (
     <div
@@ -101,21 +66,6 @@ export default function ItemCard({ item, onClick, isSelected, isCompareMode }) {
               'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80';
           }}
         />
-
-        {/* 위험도 배지 — 진한 색상 */}
-        <div style={{
-          position: 'absolute', top: 8, right: 8,
-          backgroundColor: r.badgeBg,
-          color: r.badge,
-          padding: '3px 9px',
-          borderRadius: 20,
-          fontSize: 11,
-          fontWeight: 800,
-          letterSpacing: '0.03em',
-          boxShadow: '0 2px 6px rgba(0,0,0,0.2)',
-        }}>
-          {riskLevel}
-        </div>
 
         {/* 플랫폼 배지 */}
         {item.platform && (
@@ -181,26 +131,6 @@ export default function ItemCard({ item, onClick, isSelected, isCompareMode }) {
         }}>
           {name}
         </h3>
-
-        {/* ✅ 하자 경고 — 강렬한 빨간 박스 */}
-        {hasDefect && (
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: 5,
-            backgroundColor: '#fef2f2',
-            border: '1.5px solid #fca5a5',
-            borderRadius: 8,
-            padding: '5px 9px',
-            marginBottom: 10,
-          }}>
-            <AlertTriangle style={{ width: 13, height: 13, color: '#dc2626', flexShrink: 0 }} />
-            <span style={{
-              fontSize: 11, fontWeight: 700, color: '#991b1b',
-              overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-            }}>
-              {defectDetail}
-            </span>
-          </div>
-        )}
 
         {/* ── 가격 섹션 ── */}
         <div style={{ marginTop: 'auto', paddingTop: 12, borderTop: '2px solid #f1f5f9' }}>

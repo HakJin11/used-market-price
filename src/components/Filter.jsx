@@ -1,4 +1,4 @@
-import { categories } from '../data/mockData';
+const categories = ['전체', '가전제품', '의류', '생활용품'];
 
 export default function Filter({ activeCategory, setActiveCategory }) {
   return (

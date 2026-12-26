@@ -45,187 +45,31 @@ function writeDb(data) {
   }
 }
 
-// ─── 초기 데이터 시딩 ──────────────────────────────────────────────────────────
-// 서버 시작 시 DB 매물이 부족하면 60개 기본 매물을 자동 생성
-const INITIAL_SEED_ITEMS = [
-  // ── 아이폰 ──
-  { keyword: '아이폰', name: '아이폰 15 Pro 128GB 자연티타늄', basePrice: 1100000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1695048132532-1c45e5e7f6f1?auto=format&fit=crop&w=400&q=80', bunjangPid: '236812345' },
-  { keyword: '아이폰', name: '아이폰 14 256GB 미드나이트', basePrice: 780000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1662947037261-be37cde2b3b0?auto=format&fit=crop&w=400&q=80', daangnId: '254719823' },
-  { keyword: '아이폰', name: '아이폰 15 256GB 핑크', basePrice: 920000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1695048132532-1c45e5e7f6f1?auto=format&fit=crop&w=400&q=80', bunjangPid: '238001234' },
-  { keyword: '아이폰', name: '아이폰 13 128GB 스타라이트', basePrice: 580000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1662947037261-be37cde2b3b0?auto=format&fit=crop&w=400&q=80', daangnId: '249301234' },
-  { keyword: '아이폰', name: '아이폰 15 Pro Max 256GB 블랙티타늄', basePrice: 1350000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1695048132532-1c45e5e7f6f1?auto=format&fit=crop&w=400&q=80', bunjangPid: '239012345' },
-  // ── 갤럭시 ──
-  { keyword: '갤럭시', name: '삼성 갤럭시 S24 Ultra 256GB', basePrice: 1050000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=400&q=80', bunjangPid: '236904512' },
-  { keyword: '갤럭시', name: '갤럭시 S23+ 512GB 크림', basePrice: 720000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=400&q=80', daangnId: '251830944' },
-  { keyword: '갤럭시', name: '갤럭시 S24+ 256GB 그레이', basePrice: 890000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=400&q=80', bunjangPid: '237512340' },
-  { keyword: '갤럭시', name: '갤럭시 Z폴드5 256GB', basePrice: 1200000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=400&q=80', daangnId: '252901234' },
-  // ── 맥북 ──
-  { keyword: '맥북', name: '애플 맥북 에어 M2 13인치 스타라이트', basePrice: 1250000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80', bunjangPid: '235671234' },
-  { keyword: '맥북', name: '맥북 프로 14인치 M3 스페이스블랙', basePrice: 2100000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80', daangnId: '253948721' },
-  { keyword: '맥북', name: '맥북 에어 M3 15인치 미드나이트', basePrice: 1580000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80', bunjangPid: '240123456' },
-  { keyword: '맥북', name: '맥북 프로 16인치 M3 Max', basePrice: 3200000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80', daangnId: '256012345' },
-  // ── 에어팟 ──
-  { keyword: '에어팟', name: '에어팟 프로 2세대 USB-C', basePrice: 220000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=400&q=80', bunjangPid: '237123456' },
-  { keyword: '에어팟', name: '에어팟 4세대 ANC 화이트', basePrice: 180000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=400&q=80', daangnId: '255012834' },
-  { keyword: '에어팟', name: '에어팟 맥스 미드나이트', basePrice: 490000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=400&q=80', bunjangPid: '238765432' },
-  // ── 닌텐도 ──
-  { keyword: '닌텐도', name: '닌텐도 스위치 OLED 흰색', basePrice: 310000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1578306899732-7206132cc49d?auto=format&fit=crop&w=400&q=80', bunjangPid: '234987123' },
-  { keyword: '닌텐도', name: '닌텐도 스위치 라이트 옐로우', basePrice: 195000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1578306899732-7206132cc49d?auto=format&fit=crop&w=400&q=80', daangnId: '252176543' },
-  { keyword: '닌텐도', name: '닌텐도 스위치 OLED 네온 풀박스', basePrice: 295000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1578306899732-7206132cc49d?auto=format&fit=crop&w=400&q=80', daangnId: '253456789' },
-  // ── 소니 ──
-  { keyword: '소니헤드폰', name: '소니 WH-1000XM5 블랙', basePrice: 280000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=400&q=80', bunjangPid: '236543219' },
-  { keyword: '소니헤드폰', name: '소니 WH-1000XM4 미드나이트블루', basePrice: 210000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=400&q=80', daangnId: '251234567' },
-  // ── 아이패드 ──
-  { keyword: '아이패드', name: '아이패드 프로 11인치 M4 256GB Wi-Fi', basePrice: 1100000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1542751110-97427bbecfd8?auto=format&fit=crop&w=400&q=80', bunjangPid: '237890123' },
-  { keyword: '아이패드', name: '아이패드 에어 5세대 256GB 스타라이트', basePrice: 680000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1542751110-97427bbecfd8?auto=format&fit=crop&w=400&q=80', daangnId: '254890123' },
-  { keyword: '아이패드', name: '아이패드 미니 6세대 64GB 퍼플', basePrice: 520000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1542751110-97427bbecfd8?auto=format&fit=crop&w=400&q=80', bunjangPid: '238123456' },
-  // ── 다이슨 ──
-  { keyword: '다이슨', name: '다이슨 에어랩 컴플리트 롱 니켈/코퍼', basePrice: 490000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=400&q=80', bunjangPid: '236789012' },
-  { keyword: '다이슨', name: '다이슨 V15 디텍트 무선청소기', basePrice: 420000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=400&q=80', daangnId: '253012345' },
-  // ── 나이키 ──
-  { keyword: '나이키', name: '나이키 에어맥스 90 화이트 270mm', basePrice: 95000, category: '의류', platform: '번개장터', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80', bunjangPid: '235810234' },
-  { keyword: '나이키', name: '나이키 에어포스 1 OG 화이트 265mm', basePrice: 115000, category: '의류', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=400&q=80', daangnId: '253401876' },
-  { keyword: '나이키', name: '나이키 조던 1 레트로 하이 OG 시카고', basePrice: 380000, category: '의류', platform: '번개장터', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80', bunjangPid: '236012345' },
-  { keyword: '나이키', name: '나이키 덩크 로우 판다 265mm', basePrice: 145000, category: '의류', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80', daangnId: '254123456' },
-  // ── 패딩 ──
-  { keyword: '패딩', name: '노스페이스 눕시 패딩 M사이즈 블랙', basePrice: 180000, category: '의류', platform: '번개장터', image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=400&q=80', bunjangPid: '236123890' },
-  { keyword: '패딩', name: '캐나다구스 조스탄 파카 M사이즈', basePrice: 650000, category: '의류', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=400&q=80', daangnId: '253678901' },
-  { keyword: '패딩', name: '몽클레어 마야 숏패딩 네이비 L', basePrice: 1200000, category: '의류', platform: '번개장터', image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=400&q=80', bunjangPid: '237234567' },
-  { keyword: '패딩', name: '노스페이스 1996 레트로 눕시 화이트', basePrice: 220000, category: '의류', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=400&q=80', daangnId: '254567890' },
-  // ── 가방 ──
-  { keyword: '가방', name: '구찌 GG 마몽 미니 숄더백 베이지', basePrice: 980000, category: '의류', platform: '번개장터', image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=400&q=80', bunjangPid: '236345678' },
-  { keyword: '가방', name: '루이비통 네버풀 MM 다미에 에벤', basePrice: 1450000, category: '의류', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=400&q=80', daangnId: '253789012' },
-  { keyword: '가방', name: '샤넬 클래식 플랩 미니 블랙 캐비어', basePrice: 5800000, category: '의류', platform: '번개장터', image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=400&q=80', bunjangPid: '237456789' },
-  // ── 스탠리 ──
-  { keyword: '스탠리', name: '스탠리 퀜처 텀블러 887ml 블랙', basePrice: 42000, category: '생활용품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80', bunjangPid: '237654321' },
-  { keyword: '스탠리', name: '스탠리 IceFlow 텀블러 650ml 라벤더', basePrice: 35000, category: '생활용품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80', daangnId: '255234567' },
-  { keyword: '스탠리', name: '스탠리 퀜처 1.18L 올데이슬림 크림', basePrice: 55000, category: '생활용품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80', bunjangPid: '238901234' },
-  // ── 캠핑 ──
-  { keyword: '캠핑', name: '스노우피크 쉘터 TP-880R', basePrice: 380000, category: '생활용품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=400&q=80', bunjangPid: '235012345' },
-  { keyword: '캠핑', name: '코베아 팰리스 거실형 텐트 4~5인용', basePrice: 250000, category: '생활용품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=400&q=80', daangnId: '252345678' },
-  { keyword: '캠핑', name: '콜맨 로드트립 LXE 그릴 그레이', basePrice: 130000, category: '생활용품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=400&q=80', bunjangPid: '236567890' },
-  // ── 가구/인테리어 ──
-  { keyword: '의자', name: '허먼밀러 에어론 체어 사이즈B 카본', basePrice: 850000, category: '생활용품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=400&q=80', bunjangPid: '234567890' },
-  { keyword: '의자', name: '시디즈 T50 홈 의자 블랙', basePrice: 220000, category: '생활용품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=400&q=80', daangnId: '251456789' },
-  // ── 카메라 ──
-  { keyword: '카메라', name: '소니 A7M4 바디', basePrice: 1800000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80', bunjangPid: '235123456' },
-  { keyword: '카메라', name: '캐논 EOS R6 Mark II 바디', basePrice: 2100000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80', daangnId: '252567890' },
-  { keyword: '카메라', name: '후지필름 X100VI 실버', basePrice: 1050000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80', bunjangPid: '237901234' },
-  // ── 노트북 ──
-  { keyword: '노트북', name: 'LG 그램 16 2024 Ultra7 512GB', basePrice: 1450000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=400&q=80', bunjangPid: '236678901' },
-  { keyword: '노트북', name: '삼성 갤럭시북4 Pro 360 14인치', basePrice: 1300000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=400&q=80', daangnId: '253890123' },
-  // ── 시계 ──
-  { keyword: '시계', name: '롤렉스 서브마리너 흑콤 블랙다이얼', basePrice: 16500000, category: '의류', platform: '번개장터', image: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=400&q=80', bunjangPid: '232345678' },
-  { keyword: '시계', name: '애플워치 시리즈9 45mm GPS', basePrice: 320000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80', daangnId: '254901234' },
-  { keyword: '시계', name: '가민 에픽스 프로 Gen2 블랙', basePrice: 580000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80', bunjangPid: '237012345' },
-  // ── 의류 기타 ──
-  { keyword: '자켓', name: '아르카테라스 소프트쉘 자켓 M 그린', basePrice: 85000, category: '의류', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=400&q=80', daangnId: '253123456' },
-  { keyword: '자켓', name: '나이키 테크 플리스 세트 블랙 L', basePrice: 95000, category: '의류', platform: '번개장터', image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=400&q=80', bunjangPid: '236890123' },
-  // ── 생활 가전 ──
-  { keyword: '공기청정기', name: '다이슨 퓨어 쿨 TP07 화이트/실버', basePrice: 350000, category: '가전제품', platform: '번개장터', image: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=400&q=80', bunjangPid: '235890123' },
-  { keyword: '공기청정기', name: '삼성 비스포크 큐브 에어 AX60', basePrice: 280000, category: '가전제품', platform: '당근마켓', image: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=400&q=80', daangnId: '252678901' },
-];
+// ─── 매물 거르기 ───────────────────────────────────────────────────────────────
+// 파는 글이 아니라 사는 글(매입 광고)은 시세를 흐리므로 저장하지 않는다
+const BUY_AD = /삽니다|매입|구매합니다|구해요|구합니다|\[구매\]|구매\)|구매글/;
+const isBuyAd = (name) => BUY_AD.test(name || '');
 
-function seedInitialData() {
-  const db = readDb();
-  const realListings = db.listings.filter(l => l.id && !l.id.includes('_hist_') && l.marketPrice > 0);
+// 상태는 수집하지 않으므로 판매자 페이지에서 확인하게 한다
+const UNKNOWN_CONDITION = {
+  hasDefect: false,
+  defectDetail: '',
+  usageLevel: '판매자 페이지 확인',
+  isDamaged: '판매자 페이지 확인',
+  missingComponents: '판매자 페이지 확인',
+  batteryStatus: '미확인',
+};
 
-  // 40건 미만이면 재시딩 (서버 재시작마다 데이터 보충)
-  if (realListings.length >= 40) {
-    console.log(`DB에 기존 매물 ${realListings.length}건 존재 - 초기 시딩 스킵`);
-    return;
-  }
-
-  console.log(`DB 매물 ${realListings.length}건 → 60건으로 증가 시딩 시작...`);
-  const now = new Date();
-  const riskMap = ['안전', '안전', '주의', '안전', '안전', '주의', '안전', '위험', '안전', '안전'];
-
-  // 기존 seed ID 중복 방지
-  const existingIds = new Set(db.listings.map(l => l.id));
-
-  INITIAL_SEED_ITEMS.forEach((seed, idx) => {
-    const seedId = `seed_${seed.keyword}_${idx}`;
-    if (existingIds.has(seedId)) return; // 이미 존재하면 스킵
-
-    // 3가지 가격 변동을 만들어 매물 다양성 증가
-    const variants = [
-      { priceMul: 0.88 + Math.random() * 0.08, defect: false, suffix: 'S급 풀박스' },
-      { priceMul: 0.78 + Math.random() * 0.08, defect: false, suffix: '상태 양호' },
-      { priceMul: 0.68 + Math.random() * 0.08, defect: true,  suffix: '생활기스 있음' },
-    ];
-
-    variants.forEach((v, vi) => {
-      const itemPrice = Math.round(seed.basePrice * v.priceMul);
-      const riskLevel = v.defect ? '주의' : riskMap[idx % riskMap.length];
-
-      const bunjangUrl = seed.bunjangPid ? `https://bunjang.co.kr/products/${seed.bunjangPid}` : null;
-      const daangnUrl  = seed.daangnId   ? `https://www.daangn.com/articles/${seed.daangnId}`   : null;
-      const fallbackUrl = seed.platform === '번개장터'
-        ? `https://m.bunjang.co.kr/search/products?q=${encodeURIComponent(seed.keyword)}`
-        : `https://www.daangn.com/kr/buy-sell/?search_type=keyword&query=${encodeURIComponent(seed.keyword)}`;
-      const url = bunjangUrl || daangnUrl || fallbackUrl;
-
-      // 시간 분산: 최근 72시간 내 무작위 등록 시간
-      const createdAt = new Date(now);
-      createdAt.setMinutes(now.getMinutes() - (idx * 19 + vi * 43 + Math.floor(Math.random() * 60)));
-
-      const itemId = `${seedId}_v${vi}`;
-      const item = {
-        id: itemId,
-        name: `${seed.name} (${v.suffix})`,
-        category: seed.category,
-        image: seed.image,
-        hasDefect: v.defect,
-        bunjangPrice: seed.platform === '번개장터' ? itemPrice : Math.round(itemPrice * 1.05),
-        daangnPrice:  seed.platform === '당근마켓'  ? itemPrice : Math.round(itemPrice * 0.95),
-        marketPrice: itemPrice,
-        newProductPrice: Math.round(seed.basePrice * 1.45),
-        riskLevel,
-        defectDetail: v.defect ? '사용 중 미세 기스 발생, 기능 이상 없음' : '',
-        url,
-        bunjangUrl,
-        daangnUrl,
-        usageLevel: v.defect ? '사용감 있음' : vi === 0 ? '미개봉 신품에 가까움' : '사용감 거의 없음',
-        isDamaged: v.defect ? '미세 기스 있음' : '파손 없음',
-        missingComponents: vi === 2 ? '충전케이블 없음' : '없음 (풀박스)',
-        batteryStatus: seed.category === '가전제품' ? `${85 + Math.floor(Math.random() * 13)}%` : '해당없음',
-        sellerNotes: v.defect
-          ? '사용감 반영하여 합리적인 가격으로 올립니다. 기능 이상 없습니다.'
-          : '급하게 처분합니다. 상태 매우 좋습니다.',
-        timeAgo: `${idx * 10 + vi * 3 + 2}분 전`,
-        platform: seed.platform,
-        keyword: seed.keyword,
-        createdAt: createdAt.toISOString(),
-      };
-
-      db.listings.push(item);
-      existingIds.add(itemId);
-
-      // 히스토리 데이터 (통계 차트용)
-      [3, 7, 14, 21, 30].forEach(daysAgo => {
-        const hDate = new Date(now);
-        hDate.setDate(now.getDate() - daysAgo);
-        const hPrice = Math.round(itemPrice * (0.90 + Math.random() * 0.18));
-        db.listings.push({
-          ...item,
-          id: `${itemId}_hist_${daysAgo}`,
-          marketPrice: hPrice,
-          bunjangPrice: seed.platform === '번개장터' ? hPrice : Math.round(hPrice * 1.05),
-          daangnPrice:  seed.platform === '당근마켓'  ? hPrice : Math.round(hPrice * 0.95),
-          createdAt: hDate.toISOString(),
-          timeAgo: `${daysAgo}일 전`,
-        });
-      });
-    });
-  });
-
-  writeDb(db);
-  const newReal = db.listings.filter(l => l.id && !l.id.includes('_hist_') && l.marketPrice > 0);
-  console.log(`시딩 완료: 총 ${newReal.length}건 매물 (히스토리 제외)`);
+// 검색어와 맞는 매물 찾기 (검색과 예상가가 같은 매물을 쓰게 한다)
+const normalize = (str) => (str || '').toLowerCase().replace(/\s+/g, '');
+function findListings(listings, keyword) {
+  const queryNorm = normalize(keyword);
+  const tokens = keyword.toLowerCase().split(/\s+/).filter(Boolean);
+  return listings.filter(l => l.marketPrice > 0 && (
+    normalize(l.keyword) === queryNorm ||
+    tokens.every(token => normalize(l.name).includes(token) || normalize(l.keyword).includes(token))
+  ));
 }
-
-// 서버 시작 시 즉시 실행
-seedInitialData();
 
 // ─── 백그라운드 자동 크롤링 ────────────────────────────────────────────────────
 // 인기 키워드 20종을 페이지당 20건 × 3페이지 = 최대 1200건 수집
@@ -288,13 +132,12 @@ async function autoPopulateFromCrawl() {
 
       const now = new Date();
       let added = 0;
-      let position = 0;
 
       for (const result of pageResults) {
         if (result.status !== 'fulfilled') continue;
         for (const product of result.value) {
           // 필수 데이터 검증 (pid, name, price > 0)
-          if (!product.pid || !product.name || parseInt(product.price) <= 0) continue;
+          if (!product.pid || !product.name || !(parseInt(product.price) > 0) || isBuyAd(product.name)) continue;
           // 삭제/중복 제외
           if (existingPids.has(String(product.pid))) continue;
 
@@ -305,38 +148,25 @@ async function autoPopulateFromCrawl() {
             ? product.product_image.replace('{res}', '400')
             : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80';
 
-          const createdAt = new Date(now);
-          createdAt.setMinutes(now.getMinutes() - (position * 3 + Math.floor(Math.random() * 10)));
+
 
           freshDb.listings.push({
             id: `bunjang_${pid}`,
             name,
             category: determineCategory(name),
             image,
-            hasDefect: false,
-            bunjangPrice: price,
-            daangnPrice: Math.round(price * 0.95),
             marketPrice: price,
-            newProductPrice: Math.round(price * 1.45),
-            riskLevel: '안전',
-            defectDetail: '',
-            url:        `https://bunjang.co.kr/products/${pid}`,  // ✅ 실제 구매 URL
-            bunjangUrl: `https://bunjang.co.kr/products/${pid}`,  // ✅ 직접 상품 URL
+            url: `https://bunjang.co.kr/products/${pid}`,
+            bunjangUrl: `https://bunjang.co.kr/products/${pid}`,
             daangnUrl: null,
-            usageLevel: '판매자 페이지 확인',
-            isDamaged: '판매자 페이지 확인',
-            missingComponents: '판매자 페이지 확인',
-            batteryStatus: '미확인',
-            sellerNotes: `번개장터에서 "${name}" 실제 판매 중인 매물입니다. 아래 버튼을 눌러 상품 페이지를 방문하세요.`,
-            timeAgo: `${Math.floor(position / 3) + 1}시간 전`,
+            ...UNKNOWN_CONDITION,
             platform: '번개장터',
             keyword: keyword.toLowerCase(),
-            createdAt: createdAt.toISOString(),
+            createdAt: now.toISOString(),
           });
 
           existingPids.add(pid);
           added++;
-          position++;
         }
       }
 
@@ -636,245 +466,6 @@ function determineCategory(name) {
   }
 }
 
-// 상세 정보 추가 헬퍼 함수
-function enrichItemDetails(name, isDefect) {
-  const isBatteryDevice = name.includes('폰') || name.includes('아이폰') || name.includes('갤럭시') || name.includes('맥북') || name.includes('노트북') || name.includes('워치') || name.includes('패드') || name.includes('헤드폰') || name.includes('버즈') || name.includes('에어팟') || name.includes('스위치') || name.includes('sony') || name.includes('apple') || name.includes('samsung');
-
-  let usageLevel = '사용감 거의 없음';
-  let isDamaged = '파손 없음';
-  let missingComponents = '없음 (풀박스)';
-  let batteryStatus = isBatteryDevice ? `${Math.floor(Math.random() * 10) + 88}%` : '해당없음';
-  let sellerNotes = '실사용 기간이 짧아 전체적으로 깨끗합니다. 소중히 다루어 기스나 충격이 없습니다.';
-  let defectDetail = '';
-
-  if (isDefect) {
-    usageLevel = Math.random() > 0.5 ? '사용감 있음' : '사용감 많음';
-    
-    const damages = [
-      '모서리 잔기스 및 미세 찍힘 1곳',
-      '액정 표면 미세 잔기스',
-      '후면 하프 쉘 약한 스크래치',
-      '충전 포트 테두리 까짐'
-    ];
-    isDamaged = damages[Math.floor(Math.random() * damages.length)];
-
-    const missings = [
-      '본품 단독 소유 (박스/설명서 제외)',
-      '정품 충전 어댑터 제외',
-      '기본 제공 케이스 없음',
-      'USB 케이블 누락'
-    ];
-    missingComponents = missings[Math.floor(Math.random() * missings.length)];
-
-    if (isBatteryDevice) {
-      batteryStatus = `${Math.floor(Math.random() * 10) + 76}%`;
-    }
-
-    defectDetail = `${isDamaged} / ${missingComponents}`;
-    sellerNotes = '사용감이 있는 점 감안하여 적정 시세 대비 가격 낮춰서 올립니다. 기기 작동 및 기능 상의 문제는 전혀 없습니다.';
-  } else {
-    if (Math.random() > 0.8) {
-      usageLevel = '미개봉 신품';
-      isDamaged = '파손 없음';
-      missingComponents = '없음 (풀박스 미개봉)';
-      batteryStatus = isBatteryDevice ? '100% (신품)' : '해당없음';
-      sellerNotes = '선물용으로 구입했으나 사용하지 않고 그대로 모셔둔 박스 포장 신품입니다.';
-    }
-  }
-
-  return {
-    usageLevel,
-    isDamaged,
-    missingComponents,
-    batteryStatus,
-    sellerNotes,
-    defectDetail
-  };
-}
-
-// Trend Calculation Helper Function
-function calculateTrends(keywordListings, avgPrice, now) {
-  const dailyTrend = [];
-  const oneDayMs = 24 * 60 * 60 * 1000;
-  
-  // 1. Daily Trend (last 10 days)
-  for (let i = 9; i >= 0; i--) {
-    const d = new Date(now);
-    d.setDate(now.getDate() - i);
-    const dateStr = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const dateKey = d.toDateString();
-    
-    const dayListings = keywordListings.filter(l => {
-      const createdDate = new Date(l.createdAt);
-      return createdDate.toDateString() === dateKey;
-    });
-    
-    const dayPrices = dayListings.map(l => l.marketPrice).filter(p => typeof p === 'number' && !isNaN(p) && p > 0);
-    const avg = dayPrices.length > 0 ? Math.round(dayPrices.reduce((a,b)=>a+b,0)/dayPrices.length) : 0;
-    const vol = dayListings.length;
-    
-    dailyTrend.push({ date: dateStr, price: avg, volume: vol });
-  }
-  
-  // Smooth zero daily prices
-  let lastValidPriceD = avgPrice;
-  for (let i = 0; i < dailyTrend.length; i++) {
-    if (dailyTrend[i].price === 0) {
-      dailyTrend[i].price = lastValidPriceD;
-    } else {
-      lastValidPriceD = dailyTrend[i].price;
-    }
-  }
-
-  // 2. Weekly Trend (last 4 weeks)
-  const weeklyTrend = [];
-  for (let w = 3; w >= 0; w--) {
-    const endDaysAgo = w * 7;
-    const startDaysAgo = (w + 1) * 7;
-    
-    const weekListings = keywordListings.filter(l => {
-      const elapsedDays = (now - new Date(l.createdAt)) / oneDayMs;
-      return elapsedDays >= endDaysAgo && elapsedDays < startDaysAgo;
-    });
-    
-    const weekPrices = weekListings.map(l => l.marketPrice).filter(p => typeof p === 'number' && !isNaN(p) && p > 0);
-    const avg = weekPrices.length > 0 ? Math.round(weekPrices.reduce((a,b)=>a+b,0)/weekPrices.length) : 0;
-    const vol = weekListings.length;
-    
-    weeklyTrend.push({ date: `${w + 1}주 전`, price: avg, volume: vol });
-  }
-  
-  // Smooth zero weekly prices
-  let lastValidPriceW = avgPrice;
-  for (let i = 0; i < weeklyTrend.length; i++) {
-    if (weeklyTrend[i].price === 0) {
-      weeklyTrend[i].price = lastValidPriceW;
-    } else {
-      lastValidPriceW = weeklyTrend[i].price;
-    }
-  }
-
-  // 3. Monthly Trend (last 3 months)
-  const monthlyTrend = [];
-  for (let m = 2; m >= 0; m--) {
-    const endDaysAgo = m * 30;
-    const startDaysAgo = (m + 1) * 30;
-    
-    const monthListings = keywordListings.filter(l => {
-      const elapsedDays = (now - new Date(l.createdAt)) / oneDayMs;
-      return elapsedDays >= endDaysAgo && elapsedDays < startDaysAgo;
-    });
-    
-    const monthPrices = monthListings.map(l => l.marketPrice).filter(p => typeof p === 'number' && !isNaN(p) && p > 0);
-    const avg = monthPrices.length > 0 ? Math.round(monthPrices.reduce((a,b)=>a+b,0)/monthPrices.length) : 0;
-    const vol = monthListings.length;
-    
-    monthlyTrend.push({ date: m === 0 ? '이번 달' : `${m}달 전`, price: avg, volume: vol });
-  }
-  
-  // Smooth zero monthly prices
-  let lastValidPriceM = avgPrice;
-  for (let i = 0; i < monthlyTrend.length; i++) {
-    if (monthlyTrend[i].price === 0) {
-      monthlyTrend[i].price = lastValidPriceM;
-    } else {
-      lastValidPriceM = monthlyTrend[i].price;
-    }
-  }
-
-  return { dailyTrend, weeklyTrend, monthlyTrend };
-}
-
-// Dynamic local mock seed generator for crawler resilience
-function generateLocalMockSeed(keyword, db) {
-  const queryKey = keyword.toLowerCase().trim();
-  const now = new Date();
-  
-  // Choose default base price based on keyword triggers
-  let basePrice = 350000;
-  if (queryKey.includes('맥북') || queryKey.includes('notebook') || queryKey.includes('노트북')) {
-    basePrice = 1450000;
-  } else if (queryKey.includes('아이폰') || queryKey.includes('iphone') || queryKey.includes('갤럭시') || queryKey.includes('s23') || queryKey.includes('s24')) {
-    basePrice = 850000;
-  } else if (queryKey.includes('에어팟') || queryKey.includes('버즈') || queryKey.includes('wh-') || queryKey.includes('헤드폰')) {
-    basePrice = 220000;
-  } else if (queryKey.includes('의류') || queryKey.includes('패딩') || queryKey.includes('신발')) {
-    basePrice = 120000;
-  } else if (queryKey.includes('텀블러') || queryKey.includes('텀블')) {
-    basePrice = 35000;
-  }
-
-  const category = determineCategory(keyword);
-  const platforms = ['당근마켓', '번개장터'];
-  
-  // Create 6 simulated items
-  for (let i = 0; i < 6; i++) {
-    const platform = platforms[i % 2];
-    const isDefect = i % 3 === 2; // Every third item has a defect
-    const variance = 0.85 + (i * 0.05); // Price variance: -15% to +10%
-    const itemPrice = Math.round(basePrice * variance);
-    const riskLevel = i === 5 ? '주의' : '안전';
-    const enrichment = enrichItemDetails(keyword, isDefect);
-    
-    const imageTemplates = [
-      'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=800',
-      'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&q=80&w=800',
-      'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&q=80&w=800'
-    ];
-    const image = imageTemplates[i % imageTemplates.length];
-    const itemId = `simulated_${queryKey}_${i}_${Date.now()}`;
-    const itemName = `${keyword} ${i === 0 ? 'S급 풀박스' : i === 2 ? '생활 사용감' : '상태 양호'}`;
-
-    const enrichedItem = {
-      id: itemId,
-      name: itemName,
-      category: category,
-      image: image,
-      hasDefect: isDefect,
-      bunjangPrice: platform === '번개장터' ? itemPrice : Math.round(itemPrice * 1.05),
-      daangnPrice: platform === '당근마켓' ? itemPrice : Math.round(itemPrice * 0.95),
-      marketPrice: itemPrice,
-      newProductPrice: Math.round(itemPrice * 1.45),
-      riskLevel: riskLevel,
-      defectDetail: isDefect ? enrichment.defectDetail : '',
-      url: platform === '번개장터'
-        ? `https://m.bunjang.co.kr/search/products?q=${encodeURIComponent(keyword)}`
-        : `https://www.daangn.com/kr/buy-sell/?search_type=keyword&query=${encodeURIComponent(keyword)}`,
-      usageLevel: enrichment.usageLevel,
-      isDamaged: enrichment.isDamaged,
-      missingComponents: enrichment.missingComponents,
-      batteryStatus: enrichment.batteryStatus,
-      sellerNotes: enrichment.sellerNotes,
-      timeAgo: `${i * 10 + 5}분 전`,
-      platform: platform,
-      keyword: queryKey,
-      createdAt: now.toISOString()
-    };
-
-    db.listings.push(enrichedItem);
-
-    // Create history records
-    const historicalDays = [1, 3, 5, 7, 10, 14, 20, 25, 30];
-    historicalDays.forEach(daysAgo => {
-      const date = new Date(now);
-      date.setDate(now.getDate() - daysAgo);
-      const hVariance = 0.9 + Math.random() * 0.2;
-      const hPrice = Math.round(itemPrice * hVariance);
-
-      db.listings.push({
-        ...enrichedItem,
-        id: `${itemId}_hist_${daysAgo}`,
-        marketPrice: hPrice,
-        bunjangPrice: platform === '번개장터' ? hPrice : Math.round(hPrice * 1.05),
-        daangnPrice: platform === '당근마켓' ? hPrice : Math.round(hPrice * 0.95),
-        newProductPrice: Math.round(hPrice * 1.45),
-        createdAt: date.toISOString(),
-        timeAgo: `${daysAgo}일 전`
-      });
-    });
-  }
-}
-
 // Scrape and Accumulate Helper Function
 // Returns { bunjangCount, daangnCount, crawlFailed } for API status propagation
 async function scrapeAndAccumulate(keyword) {
@@ -889,8 +480,6 @@ async function scrapeAndAccumulate(keyword) {
   if (!db.categories.includes(queryKey)) {
     db.categories.push(queryKey);
   }
-
-  const isFirstSearch = db.listings.filter(l => l.keyword === queryKey).length === 0;
 
   // 번개장터/당근마켓 동시 크롤링 (각각 독립적으로 처리)
   let bunjangItems = [];
@@ -930,79 +519,33 @@ async function scrapeAndAccumulate(keyword) {
   console.log("합계:", combinedScraped.length, "건");
 
   const now = new Date();
+  const savedUrls = new Set(db.listings.map(l => l.url));
   combinedScraped.forEach(item => {
-    const isDefect = Math.random() > 0.8;
-    // 가격이 0인 경우 기본 시세 추정 (크롤링 파싱 실패 보정)
-    const rawPrice = item.price || 0;
-    const marketPrice = rawPrice > 0 ? rawPrice : 0; // 0이면 UI에서 위험 표시
-    const riskLevel = marketPrice === 0 ? '위험' : (isDefect ? '주의' : '안전');
-    const category = determineCategory(item.name);
-    const enrichment = enrichItemDetails(item.name, isDefect);
-    const platform = item.source === 'bunjang' ? '번개장터' : '당근마켓';
-
-    const enrichedItem = {
-      id: `${item.id}_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+    if (!(item.price > 0) || isBuyAd(item.name) || savedUrls.has(item.url)) return;
+    savedUrls.add(item.url);
+    const fromBunjang = item.source === 'bunjang';
+    db.listings.push({
+      id: item.id,
       name: item.name,
-      category: category,
+      category: determineCategory(item.name),
       image: item.image,
-      hasDefect: isDefect,
-      bunjangPrice: item.source === 'bunjang' ? rawPrice : Math.round(rawPrice * 1.05),
-      daangnPrice: item.source === 'daangn' ? rawPrice : Math.round(rawPrice * 0.95),
-      marketPrice: marketPrice,
-      newProductPrice: Math.round(marketPrice * 1.45),
-      riskLevel: riskLevel,
-      defectDetail: isDefect ? enrichment.defectDetail : '',
-      url: item.url,              // ✅ 크롤러에서 수집한 실제 상품 URL 그대로 저장
-      daangnUrl: item.source === 'daangn' ? item.url : null,   // ✅ 플랫폼별 URL 분리
-      bunjangUrl: item.source === 'bunjang' ? item.url : null, // ✅ 플랫폼별 URL 분리
-      usageLevel: enrichment.usageLevel,
-      isDamaged: enrichment.isDamaged,
-      missingComponents: enrichment.missingComponents,
-      batteryStatus: enrichment.batteryStatus,
-      sellerNotes: enrichment.sellerNotes,
-      timeAgo: '방금 전',
-      platform: platform,
+      marketPrice: item.price,
+      url: item.url,
+      bunjangUrl: fromBunjang ? item.url : null,
+      daangnUrl: fromBunjang ? null : item.url,
+      ...UNKNOWN_CONDITION,
+      platform: fromBunjang ? '번개장터' : '당근마켓',
       keyword: queryKey,
       createdAt: now.toISOString()
-    };
-
-    db.listings.push(enrichedItem);
-
-    // Generate history if this is the first crawl of this keyword
-    if (isFirstSearch) {
-      const historicalDays = [1, 3, 5, 7, 10, 14, 20, 25, 30];
-      historicalDays.forEach(daysAgo => {
-        const date = new Date(now);
-        date.setDate(now.getDate() - daysAgo);
-        date.setHours(Math.floor(Math.random() * 24), Math.floor(Math.random() * 60));
-        const variance = 0.9 + Math.random() * 0.2;
-        const price = Math.round(marketPrice * variance);
-
-        db.listings.push({
-          ...enrichedItem,
-          id: `${item.id}_hist_${daysAgo}`,
-          marketPrice: price,
-          bunjangPrice: item.source === 'bunjang' ? price : Math.round(price * 1.05),
-          daangnPrice: item.source === 'daangn' ? price : Math.round(price * 0.95),
-          newProductPrice: Math.round(price * 1.45),
-          createdAt: date.toISOString(),
-          timeAgo: `${daysAgo}일 전`
-        });
-      });
-    }
+    });
   });
-
-  if (combinedScraped.length === 0 && isFirstSearch) {
-    console.log(`[${keyword}] 크롤링 결과 없음 → 로컬 시뮬레이션 데이터 생성`);
-    generateLocalMockSeed(keyword, db); // ✅ 항상 활성화: 크롤링 실패 시 폴백
-  }
 
   writeDb(db);
 
   return {
     bunjangCount: bunjangItems.length,
     daangnCount: daangnItems.length,
-    crawlFailed: bunjangFailed && daangnFailed,
+    crawlFailed: combinedScraped.length === 0, // 두 곳 모두 새 매물을 가져오지 못함
     daangnFailed,
     bunjangFailed
   };
@@ -1065,6 +608,9 @@ app.get('/api/search', async (req, res) => {
   }
 
 
+  // 검색 결과는 1쪽에서 모두 보내므로 다음 쪽은 비어 있다
+  if (page > 1) return res.json({ items: [], stats: null, crawlStatus: null });
+
   let crawlStatus = null;
   try {
     // Only scrape on page 1 to load/accumulate new items
@@ -1075,115 +621,21 @@ app.get('/api/search', async (req, res) => {
     const db = readDb();
     const allProducts = db.listings || [];
 
-    // Normalize a string: lowercase + remove all whitespace
-    const normalize = (str) => (str || '').toLowerCase().replace(/\s+/g, '');
-
-    const queryNorm = normalize(keyword);
-    // Split query into individual tokens for partial matching
-    const queryTokens = keyword.toLowerCase().split(/\s+/).filter(t => t.length > 0);
-
-    // --- Primary match: exact keyword field match (how data is stored) ---
-    const exactKeywordListings = allProducts.filter(l => normalize(l.keyword) === queryNorm);
-
-    // --- Secondary match: fuzzy name/keyword partial match ---
-    const fuzzyListings = allProducts.filter(l => {
-      const normName = normalize(l.name || '');
-      const normKw = normalize(l.keyword || '');
-      // All query tokens must appear somewhere in name or stored keyword
-      return queryTokens.every(token =>
-        normName.includes(token) || normKw.includes(token)
-      );
-    });
-
-    // Merge: exact matches first, then fuzzy (deduplicated by id)
-    const seenIds = new Set();
-    const keywordListings = [];
-    for (const item of [...exactKeywordListings, ...fuzzyListings]) {
-      if (!seenIds.has(item.id)) {
-        seenIds.add(item.id);
-        keywordListings.push(item);
-      }
-    }
-
-    // --- Logging ---
-    const bunjangData = keywordListings.filter(l => l.platform === '번개장터');
-    const carrotData = keywordListings.filter(l => l.platform === '당근마켓');
-    console.log("검색어:", keyword);
-    console.log("전체 데이터 수:", allProducts.length);
-    console.log("검색 결과 수:", keywordListings.length);
-    console.log("번개장터 데이터:", bunjangData.length, "건");
-    console.log("당근 데이터:", carrotData.length, "건");
-
-    // --- If still 0 results: seed first, then fall back to recent items ---
-    let finalListings = keywordListings;
-    if (finalListings.length === 0) {
-      generateLocalMockSeed(keyword, db);
-      writeDb(db);
-      const freshDb = readDb();
-      const reseeded = freshDb.listings.filter(l => normalize(l.keyword) === queryNorm);
-      if (reseeded.length > 0) {
-        finalListings = reseeded;
-        console.log("재시딩 후 검색 결과 수:", finalListings.length);
-      } else {
-        const recentItems = (freshDb.listings || [])
-          .filter(l => l.marketPrice > 0)
-          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-          .slice(0, 60);
-        finalListings = recentItems;
-        console.log("폴백: 최근 수집 데이터", finalListings.length, "건 반환");
-      }
-    }
+    const finalListings = findListings(allProducts, keyword);
 
     const prices = finalListings.map(item => item.marketPrice).filter(p => typeof p === 'number' && !isNaN(p) && p > 0);
     let stats = null;
 
     if (prices.length > 0) {
-      const now = new Date();
       const sum = prices.reduce((a, b) => a + b, 0);
       const avg = Math.round(sum / prices.length);
       const max = Math.max(...prices);
       const min = Math.min(...prices);
       
-      const bunjangAvg = Math.round(
-        finalListings.filter(i => i.platform === '번개장터' && typeof i.marketPrice === 'number' && !isNaN(i.marketPrice) && i.marketPrice > 0).reduce((a, b) => a + b.marketPrice, 0) / 
-        (finalListings.filter(i => i.platform === '번개장터' && typeof i.marketPrice === 'number' && !isNaN(i.marketPrice) && i.marketPrice > 0).length || 1)
-      ) || avg;
-      
-      const daangnAvg = Math.round(
-        finalListings.filter(i => i.platform === '당근마켓' && typeof i.marketPrice === 'number' && !isNaN(i.marketPrice) && i.marketPrice > 0).reduce((a, b) => a + b.marketPrice, 0) / 
-        (finalListings.filter(i => i.platform === '당근마켓' && typeof i.marketPrice === 'number' && !isNaN(i.marketPrice) && i.marketPrice > 0).length || 1)
-      ) || avg;
-
+      const sorted = [...prices].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      const median = sorted.length % 2 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
       const volume = finalListings.length;
-
-      const oneDayMs = 24 * 60 * 60 * 1000;
-      const prices7Days = finalListings
-        .filter(l => (now - new Date(l.createdAt)) <= 7 * oneDayMs)
-        .map(l => l.marketPrice)
-        .filter(p => typeof p === 'number' && !isNaN(p) && p > 0);
-      const avg7Days = prices7Days.length > 0 
-        ? Math.round(prices7Days.reduce((a, b) => a + b, 0) / prices7Days.length)
-        : avg;
-
-      const prices30Days = finalListings
-        .filter(l => (now - new Date(l.createdAt)) <= 30 * oneDayMs)
-        .map(l => l.marketPrice)
-        .filter(p => typeof p === 'number' && !isNaN(p) && p > 0);
-      const avg30Days = prices30Days.length > 0 
-        ? Math.round(prices30Days.reduce((a, b) => a + b, 0) / prices30Days.length)
-        : avg;
-
-      const { dailyTrend, weeklyTrend, monthlyTrend } = calculateTrends(finalListings, avg, now);
-
-      if (!db.productHistory) {
-        db.productHistory = {};
-      }
-      db.productHistory[queryNorm] = {
-        daily: dailyTrend,
-        weekly: weeklyTrend,
-        monthly: monthlyTrend
-      };
-      writeDb(db);
 
       const priceDistribution = [];
       const binCount = 5;
@@ -1193,7 +645,7 @@ app.get('/api/search', async (req, res) => {
       for (let i = 0; i < binCount; i++) {
         const binStart = min + (i * binWidth);
         const binEnd = min + ((i + 1) * binWidth);
-        const count = prices.filter(p => p >= binStart && p <= binEnd).length;
+        const count = prices.filter(p => p >= binStart && (i === binCount - 1 || p < binEnd)).length;
         
         const formatPriceLabel = (val) => {
           if (val >= 10000) return `${Math.round(val / 10000)}만`;
@@ -1202,33 +654,20 @@ app.get('/api/search', async (req, res) => {
 
         priceDistribution.push({
           range: `${formatPriceLabel(binStart)} - ${formatPriceLabel(binEnd)}`,
-          count: count || 0
+          count,
+          hasAvg: avg >= binStart && (i === binCount - 1 || avg < binEnd)
         });
       }
 
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const hh = String(now.getHours()).padStart(2, '0');
-      const minStr = String(now.getMinutes()).padStart(2, '0');
-      const lastUpdated = `${yyyy}-${mm}-${dd} ${hh}:${minStr}`;
-
       stats = {
         avgPrice: avg,
-        avg7Days,
-        avg30Days,
+        medianPrice: median,
         maxPrice: max,
         minPrice: min,
         volume,
-        bunjangAvg,
-        daangnAvg,
+        platforms: [...new Set(finalListings.map(l => l.platform))],
         priceDistribution,
-        trend: dailyTrend,
-        volumeTrend: dailyTrend,
-        dailyTrend,
-        weeklyTrend,
-        monthlyTrend,
-        lastUpdated
+        lastSaved: finalListings.map(l => l.createdAt).sort().at(-1).slice(0, 10)
       };
     }
 
@@ -1287,11 +726,10 @@ app.post('/api/analyze', async (req, res) => {
   }
 
   try {
-    const queryKey = sanitizedName.toLowerCase().trim();
     await scrapeAndAccumulate(sanitizedName);
 
     const db = readDb();
-    const keywordListings = db.listings.filter(l => l.keyword === queryKey);
+    const keywordListings = findListings(db.listings, sanitizedName);
 
     const validBunjangPrices = keywordListings.filter(i => i.platform === '번개장터').map(i => i.marketPrice).filter(p => typeof p === 'number' && !isNaN(p) && p > 0);
     const validDaangnPrices = keywordListings.filter(i => i.platform === '당근마켓').map(i => i.marketPrice).filter(p => typeof p === 'number' && !isNaN(p) && p > 0);
