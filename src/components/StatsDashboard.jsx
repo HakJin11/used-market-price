@@ -30,7 +30,7 @@ export default function StatsDashboard({ stats, searchQuery, items = [] }) {
           {platforms.join(', ')} 매물 <b className="text-slate-800">{volume}개</b> · 마지막 저장 {lastSaved}
         </p>
         <p className="text-xs text-slate-500 mt-1">
-          판매자가 올린 가격입니다. 매입 광고는 뺐고, 케이스 같은 관련 상품은 섞일 수 있습니다.
+          판매자가 올린 가격입니다. 매입 광고, 케이스, 빈 박스, 부품은 제목을 보고 뺐습니다. 일부는 남아 있을 수 있습니다.
         </p>
       </div>
 

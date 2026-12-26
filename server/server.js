@@ -5,6 +5,7 @@ import * as cheerio from 'cheerio';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { isAccessory, isBuyAd } from './filter.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -46,9 +47,8 @@ function writeDb(data) {
 }
 
 // ─── 매물 거르기 ───────────────────────────────────────────────────────────────
-// 파는 글이 아니라 사는 글(매입 광고)은 시세를 흐리므로 저장하지 않는다
-const BUY_AD = /삽니다|매입|구매합니다|구해요|구합니다|\[구매\]|구매\)|구매글/;
-const isBuyAd = (name) => BUY_AD.test(name || '');
+// 매입 광고와 케이스, 빈 박스 같은 관련 상품은 시세를 흐리므로 저장하지 않는다 (filter.js)
+const isNotProduct = (name) => isBuyAd(name) || isAccessory(name);
 
 // 상태는 수집하지 않으므로 판매자 페이지에서 확인하게 한다
 const UNKNOWN_CONDITION = {
@@ -137,7 +137,7 @@ async function autoPopulateFromCrawl() {
         if (result.status !== 'fulfilled') continue;
         for (const product of result.value) {
           // 필수 데이터 검증 (pid, name, price > 0)
-          if (!product.pid || !product.name || !(parseInt(product.price) > 0) || isBuyAd(product.name)) continue;
+          if (!product.pid || !product.name || !(parseInt(product.price) > 0) || isNotProduct(product.name)) continue;
           // 삭제/중복 제외
           if (existingPids.has(String(product.pid))) continue;
 
@@ -521,7 +521,7 @@ async function scrapeAndAccumulate(keyword) {
   const now = new Date();
   const savedUrls = new Set(db.listings.map(l => l.url));
   combinedScraped.forEach(item => {
-    if (!(item.price > 0) || isBuyAd(item.name) || savedUrls.has(item.url)) return;
+    if (!(item.price > 0) || isNotProduct(item.name) || savedUrls.has(item.url)) return;
     savedUrls.add(item.url);
     const fromBunjang = item.source === 'bunjang';
     db.listings.push({
